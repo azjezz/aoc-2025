@@ -2,11 +2,16 @@ use std::time::Instant;
 
 use crate::cafeteria::CafeteriaStats;
 
+// Common utilities and helpers
+mod common;
+
+// Solutions for each day
 mod cafeteria;
 mod gift_shop;
 mod lobby;
 mod printing_department;
 mod secret_entrance;
+mod trash_compactor;
 
 fn main() {
     println!("🎄 Advent of Code 2025 🎄");
@@ -44,6 +49,12 @@ fn main() {
 
         println!("  • Part 1 (Fresh Ingredients): {fresh_ingredients}");
         println!("  • Part 2 (Usable Ranges):     {potential_fresh_ingredients}");
+    });
+
+    run_day(6, "Trash Compactor", || {
+        let res = trash_compactor::solve();
+        println!("  • Part 1 (Nominal): {}", res.total_nominal);
+        println!("  • Part 2 (Spatial): {}", res.total_spatial);
     });
 }
 

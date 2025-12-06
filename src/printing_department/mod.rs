@@ -1,3 +1,6 @@
+use crate::common::calculate_height;
+use crate::common::calculate_width;
+
 const RAW: &str = include_str!("input.txt");
 const WIDTH: usize = calculate_width(RAW) + 2;
 const HEIGHT: usize = calculate_height(RAW) + 2;
@@ -119,39 +122,6 @@ impl<const H: usize, const W: usize> Grid<H, W> {
 
         true
     }
-}
-
-const fn calculate_width(s: &str) -> usize {
-    let bytes = s.as_bytes();
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'\n' {
-            return i;
-        }
-
-        i += 1;
-    }
-
-    i
-}
-
-const fn calculate_height(s: &str) -> usize {
-    let bytes = s.as_bytes();
-    let mut i = 0;
-    let mut lines = 0;
-    let mut has_chars = false;
-
-    while i < bytes.len() {
-        if bytes[i] == b'\n' {
-            lines += 1;
-            has_chars = false;
-        } else {
-            has_chars = true;
-        }
-        i += 1;
-    }
-
-    if has_chars { lines + 1 } else { lines }
 }
 
 // debugging helper to print the grid state
